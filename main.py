@@ -95,7 +95,7 @@ while True:
 
             if drawColor == (0, 0, 0):
 
-                gray = cv2.cvtColor(imgCanvas, cv2.COLOR_BGR2GRAY)
+                gray = cv2.cvtColor(imgCanvas, cv2.COLOR_BGR2GRAY) #convert to gray scale to convert into binary
                 _, binary = cv2.threshold(gray, 2, 25, cv2.THRESH_BINARY) #convert to binary for the function
 
                 numLabels, labels, stats, centroids = cv2.connectedComponentsWithStats(binary)
@@ -119,7 +119,8 @@ while True:
             
 
         header = cv2.resize(header, (1280, 120))
-
+        
+#emerging canvas into live capture img
     imgGray = cv2.cvtColor(imgCanvas, cv2.COLOR_BGR2GRAY)
     _, imgInv = cv2.threshold(imgGray, 50, 255, cv2.THRESH_BINARY_INV)
     imgInv = cv2.cvtColor(imgInv, cv2.COLOR_GRAY2BGR)
@@ -132,6 +133,5 @@ while True:
     #img = cv2.addWeighted(img, 0.5, imgCanvas, 0.5, 0) #blend the two images together
 
     cv2.imshow("image", img)
-    cv2.imshow("Canvas", imgCanvas)
     cv2.waitKey(1)
 
